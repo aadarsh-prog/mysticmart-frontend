@@ -1,7 +1,8 @@
 import axios from 'axios'
 import toast from 'react-hot-toast'
 
-const api = axios.create({ baseURL: '' })
+const baseURL = import.meta.env.VITE_BACKEND_URL
+const api = axios.create({ baseURL })
 
 // Attach JWT token to every request
 api.interceptors.request.use(config => {
